@@ -1,0 +1,36 @@
+/* Active only when <html data-cdark> is set by content.js. */
+html[data-cdark] {
+  background: #fff;
+  /* Exact inverse of the page filter (reverse order): puts things back to
+     their original look and keeps the sliders from touching them. */
+  --cd-undo: contrast(calc(1 / var(--cd-contrast, 0.95))) brightness(calc(1 / var(--cd-bright, 1))) hue-rotate(180deg) invert(1);
+  filter: invert(1) hue-rotate(180deg) brightness(var(--cd-bright, 1)) contrast(var(--cd-contrast, 0.95));
+}
+
+/* Media looks natural. */
+html[data-cdark] img,
+html[data-cdark] video,
+html[data-cdark] canvas,
+html[data-cdark] [style*="url("] {
+  filter: var(--cd-undo);
+}
+
+/* Banner boxes (tagged by content.js): the box that wraps a background image
+   plus its text. Undo the whole box so the title stays white on the banner. */
+html[data-cdark] [data-cd-banner] {
+  filter: var(--cd-undo);
+  overflow: hidden; /* the stripe overlay on archived cards must not spill out */
+}
+html[data-cdark] [data-cd-banner] [style*="url("],
+html[data-cdark] [data-cd-banner] img {
+  filter: none;
+}
+
+/* Never undo twice (media nested inside media). */
+html[data-cdark] img img,
+html[data-cdark] [style*="url("] img,
+html[data-cdark] [style*="url("] [style*="url("],
+html[data-cdark] video img,
+html[data-cdark] canvas img {
+  filter: none;
+}
